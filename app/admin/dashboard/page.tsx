@@ -245,6 +245,65 @@ const handleLogout = async () => {
 
         </div>
 
+        <Link href="/admin/categories">
+  <div
+    className="
+      bg-white
+      rounded-[32px]
+      p-10
+      shadow-sm
+      border
+      border-[#EEE7DA]
+      hover:border-[#D4AF37]
+      hover:shadow-xl
+      hover:-translate-y-1
+      transition
+      cursor-pointer
+      h-full
+    "
+  >
+    <div
+      className="
+        w-16
+        h-16
+        rounded-2xl
+        bg-[#FFF7E0]
+        flex
+        items-center
+        justify-center
+        text-3xl
+        mb-8
+      "
+    >
+      🏷️
+    </div>
+
+
+<h2 className="text-4xl font-serif text-[#0F172A] mb-4">
+  Categories
+</h2>
+
+<p className="text-gray-600 text-lg leading-relaxed mb-10">
+  Manage decoration categories used throughout the website.
+</p>
+
+<span
+  className="
+    text-[#D4AF37]
+    font-medium
+    tracking-[2px]
+    uppercase
+    text-sm
+  "
+>
+  Open Management →
+</span>
+
+
+  </div>
+</Link>
+
+
         {/* Quick Actions */}
         <div className="mt-10">
 
@@ -252,7 +311,7 @@ const handleLogout = async () => {
             Quick Actions
           </p>
 
-          <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-3 gap-6">
 
             <Link href="/admin/decorations">
               <button
@@ -292,6 +351,27 @@ const handleLogout = async () => {
                 + Add DJ Setup
               </button>
             </Link>
+
+            <Link href="/admin/categories">
+  <button
+    className="
+      w-full
+      bg-white
+      border
+      border-[#D4AF37]
+      text-[#D4AF37]
+      py-4
+      rounded-2xl
+      font-medium
+      text-lg
+      hover:bg-[#D4AF37]
+      hover:text-white
+      transition
+    "
+  >
+    + Add Category
+  </button>
+</Link>
 
           </div>
 
