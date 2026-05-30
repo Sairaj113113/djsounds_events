@@ -87,18 +87,30 @@ export default function AdminCategoriesPage() {
     setSubmitting(false);
   };
 
-  const handleDelete = async (id: string, name: string) => {
-    const confirmed = window.confirm(`Delete category "${name}"?`);
-    if (!confirmed) return;
-    try {
-      await deleteCategory(id);
-      flash("Category deleted.");
-      await load();
-    } catch (err) {
-      console.error(err);
-      setError("Failed to delete category.");
-    }
-  };
+ const [deleteOpen, setDeleteOpen] = useState(false);
+
+const [categoryToDelete, setCategoryToDelete] = useState<{
+  id: string;
+  name: string;
+} | null>(null);
+
+const handleDelete = async () => {
+  if (!categoryToDelete) return;
+
+  try {
+    await deleteCategory(categoryToDelete.id);
+
+    flash("Category deleted.");
+
+    await load();
+
+    setDeleteOpen(false);
+    setCategoryToDelete(null);
+  } catch (err) {
+    console.error(err);
+    setError("Failed to delete category.");
+  }
+};
 
   const startEdit = (cat: Category) => {
     setEditingId(cat.id);
@@ -276,7 +288,14 @@ export default function AdminCategoriesPage() {
                           ✏ Edit
                         </button>
                         <button
-                          onClick={() => handleDelete(cat.id, cat.name)}
+                          onClick={() => {
+  setCategoryToDelete({
+    id: cat.id,
+    name: cat.name,
+  });
+
+  setDeleteOpen(true);
+}}
                           className="border border-red-200 text-red-500 px-4 py-2 rounded-xl text-xs font-semibold hover:bg-red-50 transition opacity-0 group-hover:opacity-100 focus:opacity-100"
                         >
                           🗑 Delete
@@ -291,6 +310,66 @@ export default function AdminCategoriesPage() {
         </div>
 
       </section>
+
+      {deleteOpen && categoryToDelete && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+
+    <div className="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl">
+
+      <h2 className="text-2xl font-serif text-[#0F172A] mb-3">
+        Delete Category
+      </h2>
+
+      <p className="text-gray-600 mb-8">
+        Are you sure you want to delete
+        <span className="font-semibold text-[#0F172A]">
+          {" "}
+          {categoryToDelete.name}
+        </span>
+        ?
+      </p>
+
+      <div className="flex justify-end gap-3">
+
+        <button
+          onClick={() => {
+            setDeleteOpen(false);
+            setCategoryToDelete(null);
+          }}
+          className="
+            px-5
+            py-2
+            rounded-xl
+            border
+            border-gray-300
+            hover:bg-gray-50
+            transition
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          onClick={handleDelete}
+          className="
+            px-5
+            py-2
+            rounded-xl
+            bg-red-500
+            text-white
+            hover:bg-red-600
+            transition
+          "
+        >
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+)}
     </main>
   );
 }

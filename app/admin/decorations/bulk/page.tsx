@@ -7,8 +7,9 @@ import {
   addBulkDecorations,
 } from "@/services/decorationService";
 import { Decoration } from "@/types/decoration";
+import { getCategories } from "@/services/categoryService";
 
-const CATEGORIES = ["Wedding", "Reception", "Birthday", "Haldi", "Entry"];
+
 
 interface BulkItem {
   id: string;
@@ -23,8 +24,12 @@ interface BulkItem {
 type Step = "setup" | "entry" | "uploading" | "done";
 
 export default function BulkUploadPage() {
+
+  const [files, setFiles] = useState<File[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+
   const [step, setStep] = useState<Step>("setup");
-  const [category, setCategory] = useState("Wedding");
+  const [category, setCategory] = useState("");
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [items, setItems] = useState<BulkItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -33,6 +38,27 @@ export default function BulkUploadPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const completedCount = items.filter((i) => i.completed).length;
+
+  useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        const data = await getCategories();
+        const names = data
+          .map((cat) => cat.name)
+          .filter((name): name is string => Boolean(name));
+
+        setCategories(names);
+
+        if (names.length > 0) {
+          setCategory(names[0]);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    loadCategories();
+  }, []);
 
   const generateIds = (startFrom: number, count: number): string[] => {
     return Array.from({ length: count }, (_, i) =>
@@ -152,8 +178,10 @@ export default function BulkUploadPage() {
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full border border-gray-200 rounded-xl px-4 py-3 text-black bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:border-transparent transition"
                 >
-                  {CATEGORIES.map((c) => (
-                    <option key={c}>{c}</option>
+                  {categories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -534,4 +562,4 @@ export default function BulkUploadPage() {
       )}
     </main>
   );
-}
+}  

@@ -5,6 +5,7 @@ import {
   doc,
   updateDoc,
   deleteDoc,
+  CollectionReference,
 } from "firebase/firestore";
 
 import { db } from "@/firebase/config";
@@ -13,15 +14,34 @@ import { Decoration } from "@/types/decoration";
 
 import { uploadToCloudinary } from "./cloudinary";
 
-export async function getDecorations() {
-  const snapshot = await getDocs(
-    collection(db, "decorations")
-  );
+const decorationIdNumber = (id: unknown) => {
+  if (typeof id !== "string") {
+    return Number.MAX_SAFE_INTEGER;
+  }
 
-  return snapshot.docs.map((doc) => ({
-    firestoreId: doc.id,
-    ...doc.data(),
-  }));
+  const match = id.match(/^KE-DEC-(\d+)$/);
+  if (!match) {
+    return Number.MAX_SAFE_INTEGER;
+  }
+
+  return parseInt(match[1], 10);
+};
+
+export async function getDecorations(): Promise<Array<Decoration & { firestoreId: string }>> {
+  const decorationsCollection = collection(db, "decorations") as CollectionReference<Decoration>;
+  const snapshot = await getDocs(decorationsCollection);
+
+  return snapshot.docs
+    .map((doc) => ({
+      firestoreId: doc.id,
+      ...doc.data(),
+    }))
+    .sort((a, b) => {
+      return (
+        decorationIdNumber(a.id) -
+        decorationIdNumber(b.id)
+      );
+    });
 }
 
 export async function addDecoration(

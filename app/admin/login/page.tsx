@@ -90,7 +90,7 @@ export default function AdminLoginPage() {
                 onChange={(e) =>
                   setEmail(e.target.value)
                 }
-                placeholder="admin@kalyandj.com"
+                placeholder="gmail.com"
                 className="
                   w-full
                   border

@@ -34,31 +34,47 @@ export default function DecorationCard({
   };
 
   return (
-    <div className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
-
+    <div
+      className="
+        bg-white
+        rounded-3xl
+        overflow-hidden
+        shadow-sm
+        hover:shadow-xl
+        transition
+        duration-300
+        flex
+        flex-col
+        min-h-[500px]
+      "
+    >
       <img
         src={image}
         alt={title}
-        className="w-full h-60 object-cover"
+        className="w-full h-auto block"
       />
 
-      <div className="p-6">
+      <div className="p-6 flex flex-col flex-1">
 
-        <p className="text-xs tracking-[2px] uppercase text-[#D4AF37] font-medium mb-2">
-          {id}
-        </p>
+        <div className="flex-1">
 
-        <p className="text-xs tracking-[2px] uppercase text-gray-500 mb-3">
-          {category}
-        </p>
+          <p className="text-xs tracking-[2px] uppercase text-[#D4AF37] font-medium mb-2">
+            {id}
+          </p>
 
-        <h3 className="text-2xl font-serif text-gray-900 mb-3">
-          {title}
-        </h3>
+          <p className="text-xs tracking-[2px] uppercase text-gray-500 mb-3">
+            {category}
+          </p>
 
-        <p className="text-gray-600 text-sm leading-relaxed mb-6">
-          {description}
-        </p>
+          <h3 className="text-2xl font-serif text-gray-900 mb-3">
+            {title}
+          </h3>
+
+          <p className="text-gray-600 text-sm leading-relaxed mb-6">
+            {description}
+          </p>
+
+        </div>
 
         <button
           onClick={handleSave}

@@ -53,9 +53,7 @@ export default function FeaturedDecorations() {
                 warm lighting and premium wedding ambience.
               </p>
 
-              <span className="text-[#D4AF37] font-medium">
-                View Details →
-              </span>
+             
 
             </div>
           </div>
@@ -87,9 +85,7 @@ export default function FeaturedDecorations() {
                 lighting and customized decoration themes.
               </p>
 
-              <span className="text-[#D4AF37] font-medium">
-                View Details →
-              </span>
+             
 
             </div>
           </div>
@@ -121,9 +117,7 @@ export default function FeaturedDecorations() {
                 arrangements and vibrant celebration decor.
               </p>
 
-              <span className="text-[#D4AF37] font-medium">
-                View Details →
-              </span>
+              
 
             </div>
           </div>

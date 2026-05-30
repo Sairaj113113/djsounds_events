@@ -17,12 +17,26 @@ export default function InstagramSection() {
           birthday celebrations and DJ events.
         </p>
 
-        <a
-          href="#"
-          className="inline-block bg-[#D4AF37] text-white px-8 py-4 rounded-xl font-medium hover:opacity-90 transition"
-        >
-          Visit Instagram
-        </a>
+       <a
+  href="https://www.instagram.com/mk_events_wgl/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="
+    inline-flex
+    items-center
+    justify-center
+    px-10
+    py-4
+    bg-[#D4AF37]
+    text-white
+    rounded-2xl
+    font-medium
+    hover:opacity-90
+    transition
+  "
+>
+  Visit Instagram
+</a>
 
       </div>
 
