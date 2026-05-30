@@ -9,16 +9,19 @@ import {
   deleteDecoration,
   updateDecoration,
 } from "@/services/decorationService";
+import { getCategories } from "@/services/categoryService";
 
 import { Decoration } from "@/types/decoration";
 
 export default function AdminDecorationsPage() {
   const [decorations, setDecorations] =
     useState<Decoration[]>([]);
+  const [categories, setCategories] =
+    useState<string[]>([]);
 
   const [title, setTitle] = useState("");
   const [category, setCategory] =
-    useState("Wedding");
+    useState("");
   const [description, setDescription] =
     useState("");
 
@@ -42,7 +45,21 @@ const [editingMode, setEditingMode] =
 
   useEffect(() => {
     loadDecorations();
+    loadCategories();
   }, []);
+
+  const loadCategories = async () => {
+    const data = await getCategories();
+    const names = data
+      .map((cat) => cat.name)
+      .filter((name): name is string => Boolean(name));
+
+    setCategories(names);
+
+    if (!category && names.length > 0) {
+      setCategory(names[0]);
+    }
+  };
 
   const loadDecorations = async () => {
     const data =
@@ -135,7 +152,7 @@ const [editingMode, setEditingMode] =
     }
 
     setTitle("");
-    setCategory("Wedding");
+    setCategory(categories[0] ?? "");
     setDescription("");
     setImageFile(null);
     setPreviewUrl("");
@@ -378,34 +395,32 @@ const handleEdit = (
       {/* Category */}
       <div>
 
-        <label className="block text-black mb-1">
-          Category
-        </label>
-
-        <select
-          value={category}
-          onChange={(e) =>
-            setCategory(
-              e.target.value
-            )
-          }
-          className="
-            w-full
-            border
-            rounded-lg
-            px-4
-            py-2
-            text-black
-          "
-        >
-          <option>Wedding</option>
-          <option>Reception</option>
-          <option>Birthday</option>
-          <option>Haldi</option>
-          <option>Entry</option>
-        </select>
-
-      </div>
+<select
+  value={category}
+  onChange={(e) =>
+    setCategory(
+      e.target.value
+    )
+  }
+  className="
+    w-full
+    border
+    rounded-lg
+    px-4
+    py-2
+    text-black
+  "
+>
+  {categories.map((c) => (
+    <option
+      key={c}
+      value={c}
+    >
+      {c}
+    </option>
+  ))}
+</select>
+</div>
 
       {/* Description */}
       <div>
